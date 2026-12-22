@@ -134,8 +134,8 @@ export type Project = {
 
 /* NOTE: /siktok.png was referenced by the original site but the file never
  * existed in public/, so that entry falls back to a real asset.
- * Music leads the deck. Xheba follows. notAuth secret lab is the mysterious
- * "if you know..." version (placed as item 4). The original notAuth cloner
+ * Music leads the deck. Xheba follows, then the Conspiracies *for Kids book.
+ * notAuth secret lab is the mysterious "if you know..." version (item 5). The original notAuth cloner
  * was moved to the end per request. */
 export const PROJECTS: Project[] = [
   {
@@ -160,6 +160,18 @@ export const PROJECTS: Project[] = [
     buttonText: "Play the Elements",
     answer:
       "A sample pad built on the periodic table. Every element produces scientifically accurate sounds mapped directly from real spectral line frequencies. Real physics, turned into playable tones.",
+    external: true,
+  },
+  {
+    company: "Conspiracies *for Kids",
+    year: "imlookingintoit.com",
+    title: "Eleven Stories Adults Don't Want You To Read",
+    position: "Illustrated book by Dr. (not) Tyler",
+    imgSrc: "/conspiracies-for-kids.webp",
+    projectLink: "https://imlookingintoit.com",
+    buttonText: "Get The Free Book",
+    answer:
+      "The world is far stranger than most people would have you believe. So I made an illustrated book of eleven strange stories about it, from a locked CIA folder to an octopus that escaped down a drain. Download the whole book for free, or get told when the printed copy is out.",
     external: true,
   },
   {
