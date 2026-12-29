@@ -461,18 +461,6 @@ export const CORRELATION_DATA = [
   { year: "2025", dvdSales: 15, autismRate: 68 },
 ];
 
-export const CURRENCY_DATA = [
-  { year: "1920", amount: 0.1 },
-  { year: "1940", amount: 0.3 },
-  { year: "1960", amount: 0.8 },
-  { year: "1971", amount: 1.2 },
-  { year: "1982", amount: 2.5 },
-  { year: "2000", amount: 6.5 },
-  { year: "2008", amount: 8.5 },
-  { year: "2020", amount: 18.5 },
-  { year: "2024", amount: 22.0 },
-];
-
 export const AI_INVESTMENT_DATA = [
   { company: "OpenAI", invested: 14.0 },
   { company: "Anthropic", invested: 4.2 },
@@ -482,21 +470,37 @@ export const AI_INVESTMENT_DATA = [
   { company: "Mistral", invested: 0.5 },
 ];
 
-/* Nominal GDP of the world's 10 largest economies (2025, World Bank, USD
- * trillions) vs. SpaceX (SPCX) market cap at the July 10, 2026 close. */
-export const SPACEX_GDP_DATA: { name: string; value: number; highlight?: boolean }[] = [
-  { name: "United States", value: 30.77 },
-  { name: "China", value: 19.5 },
-  { name: "Germany", value: 5.05 },
-  { name: "Japan", value: 4.43 },
-  { name: "United Kingdom", value: 4.0 },
-  { name: "India", value: 3.96 },
-  { name: "France", value: 3.37 },
-  { name: "Russia", value: 2.56 },
-  { name: "Italy", value: 2.55 },
-  { name: "Canada", value: 2.32 },
-  { name: "SpaceX (market cap)", value: 1.9, highlight: true },
+/* Relative chance of being prosecuted for a crime by income above the
+ * federal poverty line. Indexed to the poverty line = 100%; each $10,000
+ * step roughly halves the remaining chance. */
+export const INCOME_PROSECUTION_DATA = [
+  { income: "$0", chance: 100 },
+  { income: "$10K", chance: 50 },
+  { income: "$20K", chance: 25 },
+  { income: "$30K", chance: 12.5 },
+  { income: "$40K", chance: 6.3 },
+  { income: "$50K", chance: 3.1 },
 ];
+
+/* Indexed illustration (2014 = 100): large-cap revenue index vs. an
+ * industry regulation index. Correlation r ≈ +0.999. */
+export const LARGE_CAP_REGULATION_DATA = [
+  { year: "2014", revenue: 100, regulation: 100 },
+  { year: "2016", revenue: 112, regulation: 108 },
+  { year: "2018", revenue: 129, regulation: 123 },
+  { year: "2020", revenue: 146, regulation: 138 },
+  { year: "2022", revenue: 176, regulation: 166 },
+  { year: "2024", revenue: 208, regulation: 198 },
+  { year: "2026", revenue: 242, regulation: 231 },
+];
+
+/* Market caps in USD trillions as of the Dec. 28–29, 2026 close:
+ * Anthropic (ANT) ≈ $2.06T; Walt Disney (DIS) ≈ $231B. */
+export const ANTHROPIC_DISNEY = {
+  anthropicCap: 2.06,
+  disneyCap: 0.231,
+  asOf: "Dec. 28–29, 2026",
+} as const;
 
 /* Music catalog — copy taken verbatim from the original works list on main
  * (components/my-works.tsx). No tracks are invented; the catalog is the

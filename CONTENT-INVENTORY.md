@@ -50,11 +50,13 @@ Everything here is REAL content from the existing site. Do not fabricate. Source
 - Sidebar: "status: brilliant" / "Not Dashboard"
 - Tabs: Kinda-Facts© (Default overview), Mostly Arts (not for sale, but maybe for sale), Cult Resources (learn how to think like a genius)
 - Kinda-Facts cards:
-  - "Will AI Kill Us All?" — "Tyler's 10 year probability of AI destroying us all" — 80% YES / 20% NO — "Updated Mar. 9, 2026"
-  - "PRISON INDUSTRIAL COMPLEX" — "Capacity guaranteed to private prisons: Avg. US State" — 97%
-  - "Currency in Circulation" — chart data 1920:0.1 … 2024:22.0 — "1971: Nixon ends gold standard $1.2T", "2020: COVID go brrr $22T"
+  - "Will AI Kill Us All?" — "Tyler's 10-year probability of AI destroying us all" — 3% YES / 97% NO — "As of Dec. 2026"
+  - "Will Humans Kill Us All?" — "Tyler's 10-year probability of humans destroying us all" — 60% YES / 40% NO — "As of Dec. 2026"
+  - "The $10,000 Rule" — for every $10,000 earned above the poverty line, chances of being prosecuted for a crime drop by ~50%; bars 100% → 50% → 25% → 12.5% → 6.3% → 3.1%
+  - "Regulation Follows Revenue" — indexed illustration (2014 = 100): large-cap revenue bars vs. industry regulation line, r = +0.999
   - "DVD Sales Drop Causing Autism" — correlation chart (2000–2025), legend "DVD Sales % of Media Purchases" / "Autism Diagnoses per 10k"
   - "Instead of Fixing Healthcare" — AI investment bars: OpenAI 14.0, Anthropic 4.2, Databricks 4.0, Shield AI 1.1, Figure 0.9, Mistral 0.5 — "Total: $24.7B invested in making robots instead"
+  - "Anthropic vs. The House of Mouse" — Anthropic ≈ $2.06T vs. Disney ≈ $231B; 8 Disneys ≈ $1.85T with ≈ $212B left over (≈ 8.9× Disney), as of Dec. 28–29, 2026
 - Cult Resources placeholder: "Give me a sec / Check back soon. I am probably busy with something else that's awesome else you should check out until then."
 - Art gallery: 18 images in /arts/ (see components/art-gallery.tsx for exact list)
 

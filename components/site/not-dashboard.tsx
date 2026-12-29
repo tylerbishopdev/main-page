@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import {
+  Bar,
+  ComposedChart,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -14,11 +16,12 @@ import {
 
 import {
   AI_INVESTMENT_DATA,
+  ANTHROPIC_DISNEY,
   ART_IMAGES,
   CORRELATION_DATA,
   CULT_RESOURCES,
-  CURRENCY_DATA,
-  SPACEX_GDP_DATA,
+  INCOME_PROSECUTION_DATA,
+  LARGE_CAP_REGULATION_DATA,
   WUT,
 } from "@/lib/content";
 
@@ -156,24 +159,33 @@ function BigNumber({
 }
 
 function KindaFacts() {
+  const { anthropicCap, disneyCap, asOf } = ANTHROPIC_DISNEY;
+  const disneyRatio = anthropicCap / disneyCap;
+  const wholeDisneys = Math.floor(disneyRatio);
+  const leftoverBillions = Math.round(
+    (anthropicCap - wholeDisneys * disneyCap) * 1000,
+  );
+  const partialDisneyPercent = (disneyRatio - wholeDisneys) * 100;
+  const disneyTiles = Array.from({ length: Math.ceil(disneyRatio) });
+
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         <StatPanel
           title="Will AI Kill Us All?"
-          sub="Tyler's 10 year probability of AI destroying us all"
-          footnote="Updated Mar. 9, 2026"
+          sub="Tyler's 10-year probability of AI destroying us all"
+          footnote="As of Dec. 2026"
         >
           <div className="flex h-full flex-col justify-end gap-5">
             <div className="flex items-end justify-between">
               <div>
-                <BigNumber value={80} suffix="%" />
+                <BigNumber value={3} suffix="%" />
                 <div className="mt-2 font-ndot text-xs uppercase text-primary">
                   yes
                 </div>
               </div>
               <div className="text-right">
-                <BigNumber value={20} suffix="%" className="text-secondary" />
+                <BigNumber value={97} suffix="%" className="text-secondary" />
                 <div className="mt-2 font-ndot text-xs uppercase text-secondary">
                   no
                 </div>
@@ -182,7 +194,7 @@ function KindaFacts() {
             <div className="h-6 overflow-hidden rounded-sm bg-secondary/40">
               <motion.div
                 initial={{ width: 0 }}
-                whileInView={{ width: "80%" }}
+                whileInView={{ width: "3%" }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, ease: "easeOut" }}
                 className="h-full bg-primary"
@@ -192,57 +204,161 @@ function KindaFacts() {
         </StatPanel>
 
         <StatPanel
-          title="Prison Industrial Complex"
-          sub="Capacity guaranteed to private prisons: Avg. US State"
+          title="Will Humans Kill Us All?"
+          sub="Tyler's 10-year probability of humans destroying us all"
+          footnote="As of Dec. 2026"
         >
           <div className="flex h-full flex-col justify-end gap-5">
-            <div className="h-4 overflow-hidden rounded-sm bg-secondary/40">
+            <div className="flex items-end justify-between">
+              <div>
+                <BigNumber value={60} suffix="%" />
+                <div className="mt-2 font-ndot text-xs uppercase text-primary">
+                  yes
+                </div>
+              </div>
+              <div className="text-right">
+                <BigNumber value={40} suffix="%" className="text-secondary" />
+                <div className="mt-2 font-ndot text-xs uppercase text-secondary">
+                  no
+                </div>
+              </div>
+            </div>
+            <div className="h-6 overflow-hidden rounded-sm bg-secondary/40">
               <motion.div
                 initial={{ width: 0 }}
-                whileInView={{ width: "97%" }}
+                whileInView={{ width: "60%" }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-                className="h-full bg-primary/80"
+                transition={{ duration: 1, ease: "easeOut" }}
+                className="h-full bg-primary"
               />
             </div>
-            <BigNumber value={97} suffix="%" className="text-primary text-8xl" />
+          </div>
+        </StatPanel>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <StatPanel
+          title="The $10,000 Rule"
+          sub="For every $10,000 you earn above the poverty line, your chances of being prosecuted for a crime drop by ~50%."
+          footnote="Relative prosecution risk indexed to the poverty line (100%). Each $10,000 above it roughly halves the remaining chance."
+        >
+          <div className="flex h-full flex-col justify-end gap-5">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="flex items-baseline">
+                  <span className="font-advancedled text-6xl leading-none text-primary">
+                    −
+                  </span>
+                  <BigNumber value={50} suffix="%" />
+                </div>
+                <div className="mt-2 font-ndot text-xs uppercase text-primary">
+                  per $10,000 above poverty
+                </div>
+              </div>
+              <div className="text-right font-mono text-[10px] leading-relaxed text-muted-foreground">
+                <div>Poverty line = 100% risk</div>
+                <div>+$50K = ~3% risk</div>
+              </div>
+            </div>
+            <div>
+              <div className="flex h-[150px] items-end gap-2">
+                {INCOME_PROSECUTION_DATA.map((item, i) => (
+                  <div
+                    key={item.income}
+                    className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
+                  >
+                    <span className="font-advancedled text-[10px] text-primary">
+                      {Number.isInteger(item.chance)
+                        ? item.chance
+                        : item.chance.toFixed(1)}
+                      %
+                    </span>
+                    <div className="flex w-full flex-1 items-end justify-center">
+                      <motion.div
+                        initial={{ height: 0 }}
+                        whileInView={{
+                          height: Math.max(item.chance, 2) + "%",
+                        }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.8,
+                          delay: i * 0.08,
+                          ease: "easeOut",
+                        }}
+                        className={
+                          i === 0
+                            ? "w-full rounded-t-sm bg-primary"
+                            : "w-full rounded-t-sm bg-primary/75"
+                        }
+                      />
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-wide text-muted-foreground">
+                      {item.income}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                income above poverty line
+              </div>
+            </div>
           </div>
         </StatPanel>
 
         <StatPanel
-          title="Currency in Circulation"
-          sub="U.S. currency in circulation (trillions). Source: Federal Reserve"
+          title="Regulation Follows Revenue"
+          sub="Revenue growth of Large Cap companies directly correlates with increased government regulation in their industry."
+          footnote="Indexed illustration (2014 = 100): large-cap revenue index vs. industry regulation index. Correlation r = +0.999."
         >
-          <div className="h-[140px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={CURRENCY_DATA}>
-                <XAxis
-                  dataKey="year"
-                  tick={{ fontSize: 9, fill: "var(--muted-foreground)" }}
-                  stroke="var(--border)"
-                />
-                <YAxis
-                  tick={{ fontSize: 9, fill: "var(--muted-foreground)" }}
-                  stroke="var(--border)"
-                />
-                <Line
-                  type="monotone"
-                  dataKey="amount"
-                  stroke="var(--primary)"
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-3 space-y-1 font-mono text-[11px]">
-            <div className="flex items-center justify-between">
-              <span>1971: Nixon ends gold standard</span>
-              <span className="font-advancedled text-primary">$1.2T</span>
+          <div className="flex h-full flex-col gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="font-advancedled text-5xl leading-none text-primary">
+                  r = +0.99
+                </span>
+                <div className="mt-2 font-ndot text-xs uppercase text-primary">
+                  direct correlation
+                </div>
+              </div>
+              <div className="space-y-1 font-mono text-[10px] text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <span className="size-2 bg-primary/50" /> Large-cap revenue
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-0.5 w-3 bg-accent" /> Industry regulation
+                </div>
+              </div>
             </div>
-            <div className="flex items-center justify-between">
-              <span>2020: COVID go brrr</span>
-              <span className="font-advancedled text-primary">$22T</span>
+            <div className="h-[160px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart
+                  data={LARGE_CAP_REGULATION_DATA}
+                  margin={{ top: 8, right: 4, left: -18, bottom: 0 }}
+                >
+                  <XAxis
+                    dataKey="year"
+                    tick={{ fontSize: 9, fill: "var(--muted-foreground)" }}
+                    stroke="var(--border)"
+                  />
+                  <YAxis
+                    tick={{ fontSize: 9, fill: "var(--muted-foreground)" }}
+                    stroke="var(--border)"
+                  />
+                  <Bar
+                    dataKey="revenue"
+                    fill="var(--primary)"
+                    fillOpacity={0.5}
+                    radius={[2, 2, 0, 0]}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="regulation"
+                    stroke="var(--accent)"
+                    strokeWidth={2.5}
+                    dot={{ r: 2.5, fill: "var(--accent)" }}
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
             </div>
           </div>
         </StatPanel>
@@ -323,40 +439,107 @@ function KindaFacts() {
       </div>
 
       <StatPanel
-        title="SpaceX vs. Entire Nations"
-        sub="SpaceX's $1.9T market cap is closing in on the world's 10 largest economies. Nominal GDP (2025, World Bank) vs. SPCX market cap at July 10, 2026 close."
-        footnote="Sources: World Bank nominal GDP (2025, current USD) via Perplexity Finance macro data; SpaceX (SPCX) market capitalization of $1.90 trillion as of market close July 10, 2026."
+        title="Anthropic vs. The House of Mouse"
+        sub={
+          "At its current market value, Anthropic — the creator of Claude — could buy " +
+          wholeDisneys +
+          " Disneys and still have about $" +
+          leftoverBillions +
+          "B left over."
+        }
+        footnote={
+          "Market caps as of " +
+          asOf +
+          ": Anthropic (ANT) ≈ $" +
+          anthropicCap.toFixed(2) +
+          "T; Walt Disney (DIS) ≈ $" +
+          Math.round(disneyCap * 1000) +
+          "B. " +
+          wholeDisneys +
+          " Disneys ≈ $" +
+          (wholeDisneys * disneyCap).toFixed(2) +
+          "T, leaving ≈ $" +
+          leftoverBillions +
+          "B (≈ " +
+          disneyRatio.toFixed(1) +
+          "× Disney)."
+        }
       >
-        <div className="space-y-2">
-          {SPACEX_GDP_DATA.map((item, i) => (
-            <div key={item.name} className="flex items-center gap-3">
-              <span
-                className={`w-32 shrink-0 truncate text-right sm:w-44 ${
-                  item.highlight
-                    ? "font-ndot text-xs uppercase text-primary"
-                    : "font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
-                }`}
-              >
-                {item.name}
-              </span>
-              <div className="h-3.5 flex-1 overflow-hidden rounded-sm bg-muted">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(item.value / 30.77) * 100}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: i * 0.06, ease: "easeOut" }}
-                  className={`h-full ${item.highlight ? "bg-primary" : "bg-secondary/60"}`}
-                />
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <BigNumber value={wholeDisneys} suffix="×" />
+              <div className="mt-2 font-ndot text-xs uppercase text-primary">
+                Disneys (+ change)
               </div>
-              <span
-                className={`w-16 shrink-0 font-advancedled text-[11px] ${
-                  item.highlight ? "text-primary" : "text-secondary"
-                }`}
-              >
-                ${item.value.toFixed(2)}T
-              </span>
             </div>
-          ))}
+            <div className="space-y-1 text-right font-mono text-[11px] text-muted-foreground">
+              <div>
+                Anthropic{" "}
+                <span className="text-primary">
+                  ${anthropicCap.toFixed(2)}T
+                </span>
+              </div>
+              <div>
+                Disney{" "}
+                <span className="text-foreground">
+                  ${Math.round(disneyCap * 1000)}B
+                </span>{" "}
+                each
+              </div>
+              <div>
+                {wholeDisneys} Disneys = $
+                {(wholeDisneys * disneyCap).toFixed(2)}T
+              </div>
+              <div>
+                left over{" "}
+                <span className="text-primary">${leftoverBillions}B</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div className="flex gap-1.5 sm:gap-2">
+              {disneyTiles.map((_, i) => {
+                const fill = i < wholeDisneys ? 100 : partialDisneyPercent;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.35, delay: i * 0.06 }}
+                    className="relative h-16 flex-1 overflow-hidden rounded-md border border-foreground/10 bg-muted sm:h-20"
+                  >
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: fill + "%" }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.7,
+                        delay: 0.2 + i * 0.06,
+                        ease: "easeOut",
+                      }}
+                      className={
+                        i < wholeDisneys
+                          ? "absolute inset-y-0 left-0 bg-primary"
+                          : "absolute inset-y-0 left-0 bg-primary/45"
+                      }
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center font-ndot text-[10px] uppercase tracking-wider text-primary-foreground sm:text-xs">
+                      Disney
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
+            <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span>
+                {wholeDisneys} full Disneys = $
+                {(wholeDisneys * disneyCap).toFixed(2)}T
+              </span>
+              <span>+ {partialDisneyPercent.toFixed(0)}% of a 9th</span>
+            </div>
+          </div>
         </div>
       </StatPanel>
     </div>
