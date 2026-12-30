@@ -15,15 +15,16 @@ import {
 } from "recharts";
 
 import {
-  AI_INVESTMENT_DATA,
   ANTHROPIC_DISNEY,
   ART_IMAGES,
   CORRELATION_DATA,
   CULT_RESOURCES,
   INCOME_PROSECUTION_DATA,
   LARGE_CAP_REGULATION_DATA,
+  PICKLE_POLICY,
   WUT,
 } from "@/lib/content";
+import { US_STATE_NAMES, US_STATE_PATHS } from "@/lib/us-state-paths";
 
 type TabId = (typeof WUT.tabs)[number]["id"];
 
@@ -364,6 +365,8 @@ function KindaFacts() {
         </StatPanel>
       </div>
 
+      <PickleMap />
+
       <div className="grid gap-4 md:grid-cols-2">
         <StatPanel
           title="DVD Sales Drop Causing Autism"
@@ -408,141 +411,226 @@ function KindaFacts() {
         </StatPanel>
 
         <StatPanel
-          title="Instead of Fixing Healthcare"
-          sub="Capital invested in top AI startups (billions USD). Source: CB Insights"
-          footnote="Total: $24.7B invested in making robots instead"
+          title="Anthropic vs. The House of Mouse"
+          sub={
+            "At its current market value, Anthropic — the creator of Claude — could buy " +
+            wholeDisneys +
+            " Disneys and still have about $" +
+            leftoverBillions +
+            "B left over."
+          }
+          footnote={
+            "Market caps as of " +
+            asOf +
+            ": Anthropic (ANT) ≈ $" +
+            anthropicCap.toFixed(2) +
+            "T; Walt Disney (DIS) ≈ $" +
+            Math.round(disneyCap * 1000) +
+            "B. " +
+            wholeDisneys +
+            " Disneys ≈ $" +
+            (wholeDisneys * disneyCap).toFixed(2) +
+            "T, leaving ≈ $" +
+            leftoverBillions +
+            "B (≈ " +
+            disneyRatio.toFixed(1) +
+            "× Disney)."
+          }
         >
-          <div className="space-y-2.5">
-            {AI_INVESTMENT_DATA.map((item, i) => (
-              <div key={item.company} className="space-y-1">
-                <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span className="font-ndot uppercase">{item.company}</span>
-                  <span className="font-advancedled text-primary">
-                    ${item.invested}B
-                  </span>
-                </div>
-                <div className="h-2.5 overflow-hidden rounded-sm bg-muted">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{
-                      width: `${(item.invested / 14) * 100}%`,
-                    }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: i * 0.08 }}
-                    className="h-full bg-primary/80"
-                  />
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <BigNumber value={wholeDisneys} suffix="×" />
+                <div className="mt-2 font-ndot text-xs uppercase text-primary">
+                  Disneys (+ change)
                 </div>
               </div>
-            ))}
+              <div className="space-y-1 text-right font-mono text-[11px] text-muted-foreground">
+                <div>
+                  Anthropic{" "}
+                  <span className="text-primary">
+                    ${anthropicCap.toFixed(2)}T
+                  </span>
+                </div>
+                <div>
+                  Disney{" "}
+                  <span className="text-foreground">
+                    ${Math.round(disneyCap * 1000)}B
+                  </span>{" "}
+                  each
+                </div>
+                <div>
+                  {wholeDisneys} Disneys = $
+                  {(wholeDisneys * disneyCap).toFixed(2)}T
+                </div>
+                <div>
+                  left over{" "}
+                  <span className="text-primary">${leftoverBillions}B</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="flex gap-1.5 sm:gap-2">
+                {disneyTiles.map((_, i) => {
+                  const fill = i < wholeDisneys ? 100 : partialDisneyPercent;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: i * 0.06 }}
+                      className="relative h-16 flex-1 overflow-hidden rounded-md border border-foreground/10 bg-muted sm:h-20"
+                    >
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: fill + "%" }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.7,
+                          delay: 0.2 + i * 0.06,
+                          ease: "easeOut",
+                        }}
+                        className={
+                          i < wholeDisneys
+                            ? "absolute inset-y-0 left-0 bg-primary"
+                            : "absolute inset-y-0 left-0 bg-primary/45"
+                        }
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center font-ndot text-[10px] uppercase tracking-wider text-primary-foreground sm:text-xs">
+                        Disney
+                      </span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+              <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span>
+                  {wholeDisneys} full Disneys = $
+                  {(wholeDisneys * disneyCap).toFixed(2)}T
+                </span>
+                <span>+ {partialDisneyPercent.toFixed(0)}% of a 9th</span>
+              </div>
+            </div>
           </div>
         </StatPanel>
       </div>
+    </div>
+  );
+}
 
-      <StatPanel
-        title="Anthropic vs. The House of Mouse"
-        sub={
-          "At its current market value, Anthropic — the creator of Claude — could buy " +
-          wholeDisneys +
-          " Disneys and still have about $" +
-          leftoverBillions +
-          "B left over."
-        }
-        footnote={
-          "Market caps as of " +
-          asOf +
-          ": Anthropic (ANT) ≈ $" +
-          anthropicCap.toFixed(2) +
-          "T; Walt Disney (DIS) ≈ $" +
-          Math.round(disneyCap * 1000) +
-          "B. " +
-          wholeDisneys +
-          " Disneys ≈ $" +
-          (wholeDisneys * disneyCap).toFixed(2) +
-          "T, leaving ≈ $" +
-          leftoverBillions +
-          "B (≈ " +
-          disneyRatio.toFixed(1) +
-          "× Disney)."
-        }
-      >
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <BigNumber value={wholeDisneys} suffix="×" />
-              <div className="mt-2 font-ndot text-xs uppercase text-primary">
-                Disneys (+ change)
-              </div>
-            </div>
-            <div className="space-y-1 text-right font-mono text-[11px] text-muted-foreground">
-              <div>
-                Anthropic{" "}
-                <span className="text-primary">
-                  ${anthropicCap.toFixed(2)}T
+const PICKLE_BLUE = "#4da3ff";
+
+function PickleMap() {
+  const { blueState, blueLabel, redLabel } = PICKLE_POLICY;
+  const states = Object.entries(US_STATE_PATHS);
+  const redStateCount = states.length - 1;
+
+  return (
+    <StatPanel
+      title="The Great Pickle Divide"
+      sub="Only Connecticut requires pickles to 'bounce' before they are state legal. Everywhere else, pickles are fully legal — recreationally and medicinally."
+      footnote="Pickle policy map of all 50 states: one blue state, 49 red states. Not legal advice."
+    >
+      <div className="grid gap-6 lg:grid-cols-[1.55fr_1fr] lg:items-center">
+        <div className="relative overflow-hidden rounded-xl border border-foreground/10 bg-background p-3 sm:p-5">
+          <svg
+            viewBox="0 0 975 610"
+            role="img"
+            aria-label="Map of the United States showing Connecticut in blue and every other state in red"
+            className="h-auto w-full"
+          >
+            {states.map(([abbr, d]) => (
+              <path
+                key={abbr}
+                d={d}
+                fill={abbr === blueState ? PICKLE_BLUE : "var(--primary)"}
+                stroke="var(--background)"
+                strokeWidth={0.9}
+                strokeLinejoin="round"
+                style={
+                  abbr === blueState
+                    ? {
+                        filter:
+                          "drop-shadow(0 0 5px rgba(77, 163, 255, 0.95))",
+                      }
+                    : undefined
+                }
+              >
+                <title>{US_STATE_NAMES[abbr]}</title>
+              </path>
+            ))}
+            <circle
+              cx={887}
+              cy={193}
+              r={17}
+              fill="none"
+              stroke={PICKLE_BLUE}
+              strokeWidth={1.4}
+              opacity={0.65}
+            />
+          </svg>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <div className="rounded-xl border border-[#4da3ff]/35 bg-[#4da3ff]/10 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="size-3.5 rounded-sm bg-[#4da3ff]" />
+                <span className="font-ndot text-sm uppercase tracking-wide text-[#4da3ff]">
+                  Blue states
                 </span>
               </div>
+              <span className="font-advancedled text-[11px] text-[#4da3ff]">
+                1 / {states.length}
+              </span>
+            </div>
+            <p className="mt-3 font-mono text-[11px] leading-relaxed text-foreground/90">
+              {blueLabel}
+            </p>
+            <div className="mt-4 flex items-center gap-4 rounded-lg border border-[#4da3ff]/20 bg-background/60 p-3">
+              <svg
+                viewBox="866 173 42 41"
+                aria-hidden="true"
+                className="h-20 w-20 shrink-0"
+              >
+                <path
+                  d={US_STATE_PATHS[blueState]}
+                  fill={PICKLE_BLUE}
+                  stroke="var(--background)"
+                  strokeWidth={0.5}
+                />
+              </svg>
               <div>
-                Disney{" "}
-                <span className="text-foreground">
-                  ${Math.round(disneyCap * 1000)}B
-                </span>{" "}
-                each
-              </div>
-              <div>
-                {wholeDisneys} Disneys = $
-                {(wholeDisneys * disneyCap).toFixed(2)}T
-              </div>
-              <div>
-                left over{" "}
-                <span className="text-primary">${leftoverBillions}B</span>
+                <div className="font-ndot text-xs uppercase tracking-wide text-[#4da3ff]">
+                  Connecticut
+                </div>
+                <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                  Zoomed in — the entire blue bloc
+                </div>
               </div>
             </div>
           </div>
-          <div>
-            <div className="flex gap-1.5 sm:gap-2">
-              {disneyTiles.map((_, i) => {
-                const fill = i < wholeDisneys ? 100 : partialDisneyPercent;
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: i * 0.06 }}
-                    className="relative h-16 flex-1 overflow-hidden rounded-md border border-foreground/10 bg-muted sm:h-20"
-                  >
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: fill + "%" }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.7,
-                        delay: 0.2 + i * 0.06,
-                        ease: "easeOut",
-                      }}
-                      className={
-                        i < wholeDisneys
-                          ? "absolute inset-y-0 left-0 bg-primary"
-                          : "absolute inset-y-0 left-0 bg-primary/45"
-                      }
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center font-ndot text-[10px] uppercase tracking-wider text-primary-foreground sm:text-xs">
-                      Disney
-                    </span>
-                  </motion.div>
-                );
-              })}
-            </div>
-            <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>
-                {wholeDisneys} full Disneys = $
-                {(wholeDisneys * disneyCap).toFixed(2)}T
+
+          <div className="rounded-xl border border-primary/30 bg-primary/10 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="size-3.5 rounded-sm bg-primary" />
+                <span className="font-ndot text-sm uppercase tracking-wide text-primary">
+                  Red states
+                </span>
+              </div>
+              <span className="font-advancedled text-[11px] text-primary">
+                {redStateCount} / {states.length}
               </span>
-              <span>+ {partialDisneyPercent.toFixed(0)}% of a 9th</span>
             </div>
+            <p className="mt-3 font-mono text-[11px] leading-relaxed text-foreground/90">
+              {redLabel}
+            </p>
           </div>
         </div>
-      </StatPanel>
-    </div>
+      </div>
+    </StatPanel>
   );
 }
 

@@ -461,15 +461,6 @@ export const CORRELATION_DATA = [
   { year: "2025", dvdSales: 15, autismRate: 68 },
 ];
 
-export const AI_INVESTMENT_DATA = [
-  { company: "OpenAI", invested: 14.0 },
-  { company: "Anthropic", invested: 4.2 },
-  { company: "Databricks", invested: 4.0 },
-  { company: "Shield AI", invested: 1.1 },
-  { company: "Figure", invested: 0.9 },
-  { company: "Mistral", invested: 0.5 },
-];
-
 /* Relative chance of being prosecuted for a crime by income above the
  * federal poverty line. Indexed to the poverty line = 100%; each $10,000
  * step roughly halves the remaining chance. */
@@ -493,6 +484,15 @@ export const LARGE_CAP_REGULATION_DATA = [
   { year: "2024", revenue: 208, regulation: 198 },
   { year: "2026", revenue: 242, regulation: 231 },
 ];
+
+/* Pickle policy map: Connecticut is the lone bounce-required state; every
+ * other state is shown as full recreational + medicinal pickle legality. */
+export const PICKLE_POLICY = {
+  blueState: "CT",
+  blueLabel:
+    "States That Require Pickles To 'Bounce' To Be State Legal Pickles.",
+  redLabel: "States All Pickles Legal (Recreational & Medicinal)",
+} as const;
 
 /* Market caps in USD trillions as of the Dec. 28–29, 2026 close:
  * Anthropic (ANT) ≈ $2.06T; Walt Disney (DIS) ≈ $231B. */

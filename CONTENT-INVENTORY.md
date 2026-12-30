@@ -55,7 +55,7 @@ Everything here is REAL content from the existing site. Do not fabricate. Source
   - "The $10,000 Rule" — for every $10,000 earned above the poverty line, chances of being prosecuted for a crime drop by ~50%; bars 100% → 50% → 25% → 12.5% → 6.3% → 3.1%
   - "Regulation Follows Revenue" — indexed illustration (2014 = 100): large-cap revenue bars vs. industry regulation line, r = +0.999
   - "DVD Sales Drop Causing Autism" — correlation chart (2000–2025), legend "DVD Sales % of Media Purchases" / "Autism Diagnoses per 10k"
-  - "Instead of Fixing Healthcare" — AI investment bars: OpenAI 14.0, Anthropic 4.2, Databricks 4.0, Shield AI 1.1, Figure 0.9, Mistral 0.5 — "Total: $24.7B invested in making robots instead"
+  - "The Great Pickle Divide" — US map of all 50 states; Connecticut blue, 49 other states red. Blue key: "States That Require Pickles To 'Bounce' To Be State Legal Pickles." Red key: "States All Pickles Legal (Recreational & Medicinal)"
   - "Anthropic vs. The House of Mouse" — Anthropic ≈ $2.06T vs. Disney ≈ $231B; 8 Disneys ≈ $1.85T with ≈ $212B left over (≈ 8.9× Disney), as of Dec. 28–29, 2026
 - Cult Resources placeholder: "Give me a sec / Check back soon. I am probably busy with something else that's awesome else you should check out until then."
 - Art gallery: 18 images in /arts/ (see components/art-gallery.tsx for exact list)
