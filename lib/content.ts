@@ -108,7 +108,7 @@ export const ADVOCATE = {
 
 export const WORKS_INTRO = {
   heading: "Creative works",
-  bio: 'Once described as "too creative for most people". My thoughts cannot often be articulated in traditional forms of communication — coherently, at least. Below, is a non-complete gift to you of projects, art, and works that fit no clear description.',
+  bio: 'Once described as "too creative for most people." My thoughts rarely survive translation into traditional forms of communication — coherently, at least. What follows is an incomplete gift to you: projects, art, and works that fit no clear description.',
   warning: "WARNING! creative genius...",
   warningBody:
     "You're welcome. Projects may change without warning. Do not try to understand the my brilliant artistic vision. Feel free to appreciate the intelligent composition of my work without restraint.",
