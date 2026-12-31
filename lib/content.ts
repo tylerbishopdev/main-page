@@ -100,7 +100,7 @@ export const ADVOCATE = {
     },
     {
       label: "Pubtelligence",
-      role: "founder · then Google",
+      role: "founder · Google",
       href: null,
     },
   ],
@@ -108,7 +108,7 @@ export const ADVOCATE = {
 
 export const WORKS_INTRO = {
   heading: "Creative works",
-  bio: "Described as painfully creative, I believe myself to be better at articulating my thoughts, opinions, and ideas through artistic works. This is a incomplete list that I feel currently represent some component of my vision of the world, humanity, and absurd.",
+  bio: 'Once described as "too creative for most people". My thoughts cannot often be articulated in traditional forms of communication — coherently, at least. Below, is a non-complete gift to you of projects, art, and works that fit no clear description.',
   warning: "WARNING! creative genius...",
   warningBody:
     "You're welcome. Projects may change without warning. Do not try to understand the my brilliant artistic vision. Feel free to appreciate the intelligent composition of my work without restraint.",

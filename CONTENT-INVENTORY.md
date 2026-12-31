@@ -19,7 +19,7 @@ Everything here is REAL content from the existing site. Do not fabricate. Source
 
 ## Works section
 - H1: "Creative works"
-- Bio: "Described as painfully creative, I believe myself to be better at articulating my thoughts, opinions, and ideas through artistic works. This is a incomplete list that I feel currently represent some component of my vision of the world, humanity, and absurd."
+- Bio: 'Once described as "too creative for most people". My thoughts cannot often be articulated in traditional forms of communication — coherently, at least. Below, is a non-complete gift to you of projects, art, and works that fit no clear description.'
 - Marquee (project-header): "WARNING! creative genius..." + "You're welcome. Projects may change without warning. Do not try to understand the my brilliant artistic vision. Feel free to appreciate the intelligent composition of my work without restraint."
 - LayeredText quote: "The most creative among us are outcasts who's genius we call madness" / "but alas these mad men see our absurdity that later we call genius"
 

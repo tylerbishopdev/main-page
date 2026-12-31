@@ -164,7 +164,7 @@ export default function Exhibits({
         </h2>
         <div className="max-w-sm space-y-3">
           <div className="h-[5px] w-full bg-primary" />
-          <p className="font-mono text-xs leading-relaxed text-foreground/80">
+          <p className="font-mono text-sm leading-[1.95] text-foreground/80 sm:text-[15px]">
             {bio}
           </p>
           <p className="brand-label text-primary">
