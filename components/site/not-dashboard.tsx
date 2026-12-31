@@ -532,8 +532,8 @@ function PickleMap() {
       sub="Only Connecticut requires pickles to 'bounce' before they are state legal. Everywhere else, pickles are fully legal — recreationally and medicinally."
       footnote="Pickle policy map of all 50 states: one blue state, 49 red states. Not legal advice."
     >
-      <div className="grid gap-6 lg:grid-cols-[1.55fr_1fr] lg:items-center">
-        <div className="relative overflow-hidden rounded-xl border border-foreground/10 bg-background p-3 sm:p-5">
+      <div className="grid gap-6 lg:grid-cols-[1.55fr_1fr] lg:items-stretch">
+        <div className="relative flex h-full items-center overflow-hidden rounded-xl border border-foreground/10 bg-background p-3 sm:p-5">
           <svg
             viewBox="0 0 975 610"
             role="img"
@@ -572,8 +572,8 @@ function PickleMap() {
           </svg>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div className="rounded-xl border border-[#4da3ff]/35 bg-[#4da3ff]/10 p-4">
+        <div className="grid gap-4 lg:grid-rows-2">
+          <div className="flex h-full flex-col rounded-xl border border-[#4da3ff]/35 bg-[#4da3ff]/10 p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="size-3.5 rounded-sm bg-[#4da3ff]" />
@@ -585,7 +585,7 @@ function PickleMap() {
                 1 / {states.length}
               </span>
             </div>
-            <p className="mt-3 font-mono text-[11px] leading-relaxed text-foreground/90">
+            <p className="mt-3 min-h-[2.25rem] font-mono text-[11px] leading-relaxed text-foreground/90">
               {blueLabel}
             </p>
             <div className="mt-4 flex items-center gap-4 rounded-lg border border-[#4da3ff]/20 bg-background/60 p-3">
@@ -612,7 +612,7 @@ function PickleMap() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-primary/30 bg-primary/10 p-4">
+          <div className="flex h-full flex-col rounded-xl border border-primary/30 bg-primary/10 p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="size-3.5 rounded-sm bg-primary" />
@@ -624,9 +624,32 @@ function PickleMap() {
                 {redStateCount} / {states.length}
               </span>
             </div>
-            <p className="mt-3 font-mono text-[11px] leading-relaxed text-foreground/90">
+            <p className="mt-3 min-h-[2.25rem] font-mono text-[11px] leading-relaxed text-foreground/90">
               {redLabel}
             </p>
+            <div className="mt-4 flex items-center gap-4 rounded-lg border border-primary/20 bg-background/60 p-3">
+              <div
+                aria-hidden="true"
+                className="flex h-20 w-20 shrink-0 items-center justify-center"
+              >
+                <div className="grid grid-cols-7 gap-1">
+                  {Array.from({ length: redStateCount }).map((_, i) => (
+                    <span
+                      key={i}
+                      className="size-[7px] rounded-[1px] bg-primary"
+                    />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="font-ndot text-xs uppercase tracking-wide text-primary">
+                  {redStateCount} states
+                </div>
+                <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                  The entire red bloc
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

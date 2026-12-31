@@ -491,7 +491,7 @@ export const PICKLE_POLICY = {
   blueState: "CT",
   blueLabel:
     "States That Require Pickles To 'Bounce' To Be State Legal Pickles.",
-  redLabel: "States All Pickles Legal (Recreational & Medicinal)",
+  redLabel: "All Pickles Legal (Recreational & Medicinal)",
 } as const;
 
 /* Market caps in USD trillions as of the Dec. 28–29, 2026 close:
